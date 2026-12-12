@@ -1,0 +1,2 @@
+# Proposed ensemble
+Fuse only MobileNetV2, ResNet50 and EfficientNetB0 on shared HANOI Cleaned V2. Align sample IDs and PAI class order (3, 4, 5). Optimize weights using development data only; separate optimization and evaluation with a leakage-safe group-aware protocol. Freeze weights before test evaluation. Compare individuals, equal voting and member-removal ablations. Measure latency, parameters and selection cost. Approval and experiments pending.

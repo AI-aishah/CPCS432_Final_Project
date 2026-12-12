@@ -1,0 +1,12 @@
+{
+  "data_root": "SET_LOCAL_DATA_ROOT",
+  "weights_root": "SET_LOCAL_WEIGHTS_ROOT",
+  "results_root": "SET_LOCAL_RESULTS_ROOT",
+  "pai_class_order": [
+    3,
+    4,
+    5
+  ],
+  "seed": 42,
+  "ensemble_weights": null
+}
