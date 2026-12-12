@@ -221,28 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Project data and private artifacts
-/data/
-/datasets/
-/weights/
-/checkpoints/
-/artifacts/
-/outputs/
-/uploads/
-/results/*
-!/results/README.md
-*.pt
-*.pth
-*.ckpt
-*.onnx
-*.pkl
-*.joblib
-*.h5
-*.keras
-*.safetensors
-*.dcm
-*.npz
-*.npy
-*.zip
-/configs/local.json

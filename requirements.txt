@@ -1,7 +1,0 @@
-# Preliminary starter dependencies; pin verified versions after integration.
-numpy
-pandas
-scikit-learn
-Pillow
-streamlit
-pytest
