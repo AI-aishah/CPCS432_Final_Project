@@ -61,3 +61,40 @@ The registry names all configurations. Adapters are only partial implementation,
 9. Run actual checkpoint inference on CPU, GPU only if available, record hardware and latency, then run output, label, geometry and parity tests. Do not run held-out evaluation.
 10. Add README, requirements/environment files, API docs, examples, verification report and implementation summary.
 11. Review staged files to exclude all datasets, checkpoint files, virtual environments and temporary outputs. Commit the verified implementation locally, then export the deliverables to the existing Drive folder.
+
+## Continuation update — 2026-12-14
+
+### Additional implementation
+
+- Added `dental_xray/registry.py` for registry listing, explicit artifact-root resolution, and missing-file errors.
+- Added a lazy `InferenceService` in `dental_xray/inference.py`, with classification dispatch, explicit image-kind validation and compatible-label comparison checks.
+- Added E2 and E3 soft voting using the approved final weights. Added the detector constructor module for RetinaNet, SSDLite and FCOS. These detector loaders have not passed checkpoint load or prediction checks. YOLOv8 inference is still not wired.
+- Added README, `requirements.txt`, registry contract tests and an opt-in final-CNN smoke test.
+
+### Actual model tests
+
+The following three final classifiers loaded their real external checkpoints and ran CPU inference on the audited PAI 3 HANOI development crop:
+
+- MobileNetV2: pooled shape `[1, 1280]`; maximum absolute difference against saved reference pooled features `4.17e-6`, probabilities `9.83e-9`.
+- ResNet50: loaded ImageNet1K V2 base plus final checkpoint; pooled shape `[1, 2048]`; maximum absolute difference `4.35e-6`, probabilities `1.87e-8`.
+- EfficientNet-B0: pooled shape `[1, 1280]`; maximum absolute difference `1.37e-5`, probabilities `8.01e-9`.
+
+E2 and E3 both ran from the three real classifiers, returned normalized probabilities, and used the requested weight vectors. One observed CPU run measured E2 at 4392 ms and E3 at 352 ms. These are single-run measurements in this container with cold E2 model loading and warm subsequent inference, so they are not comparable latency benchmarks.
+
+`PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -v` passed 3 contract tests and skipped the opt-in checkpoint test. Re-running with `DENTAL_XRAY_RUN_MODEL_TESTS=1`, artifact root and smoke sample/reference environment variables passed all 4 tests. `python3 -m compileall -q dental_xray tests` passed. Wrong input type and incompatible comparison requests were rejected as expected.
+
+### Corrected artifact status and remaining scope
+
+The earlier statement that three large checkpoints remained undownloaded was stale. Authenticated Drive retrieval successfully staged the >256 MiB Jana RetinaNet and FCN checkpoints and the HOG KNN checkpoint in the ignored local artifact cache. They were not committed. All staged artifacts remain external to Git.
+
+Real inference coverage remains limited to the three final CNNs and E2/E3. A1 models, all detectors, all segmenters and R3 remain unverified. GPU availability and GPU inference remain untested. The current service only exposes classification prediction. Segmentation class construction exists but its input protocol is hard-coded and unverified. The detector constructors do not yet load audited checkpoints. R3 cannot run until the locked dependency set and original helper sources/data path are restored. The current local Python is 3.12.13 with NumPy 2.1.3, while the audited R3 source requires Python 3.12.14 and NumPy 2.2.6.
+
+### Continue from here
+
+1. Reconcile registry asset rows with helper artifacts such as the DENTEX ANN scalers and A1 ORB vocabulary. Add SHA-256 validation during runtime resolution.
+2. Test A1 HANOI and DENTEX checkpoints on correct development crops. Fix estimator-specific scaling and label decoding based on stored checkpoint metadata.
+3. Reconstruct detection models from their exact notebook implementations, load each actual checkpoint, and verify original-image boxes with synthetic coordinate round trips and development radiographs.
+4. Load each segmentation checkpoint using its original architecture and preprocessing. Verify dimensions and thresholded masks on development radiographs.
+5. Restore exact R3 dependencies and original helper modules, then verify head outputs against the saved R3 development reference.
+6. Add full `analyze` dispatch for classification, detection, segmentation and R3, plus model comparisons for compatible groups and output serialization.
+7. Expand functional tests and record repeatable warm/cold latencies and hardware. Then finish API docs, examples, implementation summary and Drive export.
