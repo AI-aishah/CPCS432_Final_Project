@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local inference environment, staged external checkpoints and samples
+.venv/
+artifacts/
+samples/

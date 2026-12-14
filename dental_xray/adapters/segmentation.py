@@ -1,0 +1,51 @@
+import base64
+from io import BytesIO
+
+import numpy as np
+from PIL import Image
+
+
+def png(image):
+    stream = BytesIO()
+    image.save(stream, format="PNG")
+    return base64.b64encode(stream.getvalue()).decode("ascii")
+
+
+class Segmenter:
+    def __init__(self, spec, paths, device):
+        import torch
+        from torchvision.models import segmentation
+        key = spec["id"]
+        if key == "a2_u_net_resnet18":
+            from .networks import UNetResNet18
+            model = UNetResNet18()
+            state = "model_state_dict"
+        elif key == "a2_fcn_resnet50":
+            model = segmentation.fcn_resnet50(weights=None, weights_backbone=None, num_classes=1, aux_loss=False)
+            state = "best_model"
+        else:
+            model = segmentation.deeplabv3_mobilenet_v3_large(weights=None, weights_backbone=None, num_classes=1, aux_loss=False)
+            state = "model"
+        ck = torch.load(paths[0], map_location="cpu", weights_only=True)
+        model.load_state_dict(ck[state])
+        self.model = model.eval().requires_grad_(False).to(device)
+        self.device = device
+
+    def __call__(self,image):
+        import torch
+        from torchvision.transforms import functional as tf
+        rgb = image.convert("RGB")
+        if rgb.size != (1024, 512):
+            raise ValueError("Segmentation requires the original 1024-wide × 512-high radiograph")
+        x = tf.normalize(tf.to_tensor(rgb), [0.485,0.456,0.406], [0.229,0.224,0.225])
+        with torch.inference_mode():
+            logits = self.model(x.unsqueeze(0).to(self.device))
+            if isinstance(logits,dict):
+                logits = logits["out"]
+            if logits.shape != (1,1,rgb.height,rgb.width):
+                raise ValueError("Unexpected segmentation dimensions")
+            mask = (logits[0,0].sigmoid() >= 0.5).cpu().numpy()
+        overlay = np.array(rgb)
+        overlay[mask] = (overlay[mask].astype(float)*0.5 + [127.5,0,0]).astype(np.uint8)
+        return {"mask_png": png(Image.fromarray(mask.astype(np.uint8)*255)),
+                "overlay_png": png(Image.fromarray(overlay)), "size": list(rgb.size)}

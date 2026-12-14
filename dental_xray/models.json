@@ -1,0 +1,1231 @@
+{
+  "models": [
+    {
+      "id": "a1_hanoi_lbp_ann",
+      "name": "Aishah LBP ANN",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/LBP_ANN/lbp_ann.joblib"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 10 uniform LBP bins",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1Z6MsSzEldAyI1BJ8OqKyEUqr010NAOoe",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_lbp_svm",
+      "name": "Aishah LBP SVM",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/LBP_SVM/lbp_svm.joblib"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 10 uniform LBP bins",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1Z6MsSzEldAyI1BJ8OqKyEUqr010NAOoe",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_lbp_knn",
+      "name": "Aishah LBP KNN",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/LBP_KNN/lbp_knn.joblib"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 10 uniform LBP bins",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1Z6MsSzEldAyI1BJ8OqKyEUqr010NAOoe",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_orb_ann",
+      "name": "Aishah ORB ANN",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/ORB_ANN/orb_ann.joblib",
+        "A1/Aishah/ORB_Features/orb_features.npz"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 32-word ORB Hamming histogram",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=17NKBWdZlas2Pa8inr52Bm8GEZ2_DGsS_",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_orb_svm",
+      "name": "Aishah ORB SVM",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/ORB_SVM/orb_svm.joblib",
+        "A1/Aishah/ORB_Features/orb_features.npz"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 32-word ORB Hamming histogram",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=17NKBWdZlas2Pa8inr52Bm8GEZ2_DGsS_",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_orb_knn",
+      "name": "Aishah ORB KNN",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/ORB_KNN/orb_knn.joblib",
+        "A1/Aishah/ORB_Features/orb_features.npz"
+      ],
+      "preprocessing": "Native grayscale lesion crop; 32-word ORB Hamming histogram",
+      "decoding": "PAI 3, 4, 5 in order; single estimator prediction",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=17NKBWdZlas2Pa8inr52Bm8GEZ2_DGsS_",
+        "https://drive.google.com/open?id=1jBPtIwKTpfrdlFkaLYvn5_gVhAe4kOww"
+      ]
+    },
+    {
+      "id": "a1_hanoi_cnn_plain",
+      "name": "Aishah CNN without dropout",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/CNN_No_Dropout/cnn_no_dropout.pt"
+      ],
+      "preprocessing": "Lesion crop, grayscale bilinear resize to 128×128, /255",
+      "decoding": "PAI 3, 4, 5 in order; softmax/argmax",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "PyTorch"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1QyqG_et54Tyo03cEW48FsrQ6DELnYqx1"
+      ]
+    },
+    {
+      "id": "a1_hanoi_cnn_dropout",
+      "name": "Aishah CNN with dropout",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "A1/Aishah/Models/CNN_With_Dropout/cnn_dropout.pt"
+      ],
+      "preprocessing": "Lesion crop, grayscale bilinear resize to 128×128, /255",
+      "decoding": "PAI 3, 4, 5 in order; softmax/argmax",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "PyTorch"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1QyqG_et54Tyo03cEW48FsrQ6DELnYqx1"
+      ]
+    },
+    {
+      "id": "a1_dentex4_lbp_ann",
+      "name": "Jana LBP ANN",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/ann_lbp.keras",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_lbp.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 4×4 masked LBP, 160 features",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; independent sigmoid ≥0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_lbp_svm",
+      "name": "Jana LBP SVM",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_lbp.joblib",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_lbp.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 4×4 masked LBP, 160 features",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; native multilabel predict; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_lbp_knn",
+      "name": "Jana LBP KNN",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/knn_lbp.joblib",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_lbp.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 4×4 masked LBP, 160 features",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; native multilabel predict",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_orb_ann",
+      "name": "Jana ORB ANN",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/ann_orb.keras",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_orb.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 2×2 regional ORB, 1,024 bit means",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; independent sigmoid ≥0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_orb_svm",
+      "name": "Jana ORB SVM",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_orb.joblib",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_orb.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 2×2 regional ORB, 1,024 bit means",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; native multilabel predict; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_orb_knn",
+      "name": "Jana ORB KNN",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/knn_orb.joblib",
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_orb.joblib"
+      ],
+      "preprocessing": "Jana tooth preprocessing; 2×2 regional ORB, 1,024 bit means",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; native multilabel predict",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "OpenCV",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_cnn_plain",
+      "name": "Jana CNN without dropout",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/cnn/cnn_no_dropout_best.keras"
+      ],
+      "preprocessing": "Jana tooth preprocessing; grayscale 256×160×1, [0,1]",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; independent sigmoid labels at 0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex4_cnn_dropout",
+      "name": "Jana CNN with dropout",
+      "task": "classification",
+      "dataset": "dentex4",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Impacted",
+        "Caries",
+        "Periapical Lesion",
+        "Deep Caries"
+      ],
+      "assets": [
+        "A1/Jana/SourceCode/Dentex/checkpoints and Results/cnn/cnn_dropout_best.keras"
+      ],
+      "preprocessing": "Jana tooth preprocessing; grayscale 256×160×1, [0,1]",
+      "decoding": "Impacted, Caries, Periapical Lesion, Deep Caries; independent sigmoid labels at 0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1b2BYU3kVhOVyFgIi5dLDXoQ-KP2-DBee"
+      ]
+    },
+    {
+      "id": "a1_dentex3_hog_ann",
+      "name": "Luluah HOG ANN",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/HOG_ANN/ANN_V3.keras",
+        "A1/Luluah/Models/HOG_ANN/HOG_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 21,204 HOG features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; independent sigmoid ≥0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_hog_svm",
+      "name": "Luluah HOG SVM",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/HOG_SVM/SVM_V1.joblib",
+        "A1/Luluah/Models/HOG_ANN/HOG_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 21,204 HOG features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; native multilabel predict; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_hog_knn",
+      "name": "Luluah HOG KNN",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/HOG_KNN/KNN_Best.joblib",
+        "A1/Luluah/Models/HOG_ANN/HOG_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 21,204 HOG features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; native multilabel predict",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_gabor_ann",
+      "name": "Luluah Gabor ANN",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/Gabor_ANN/ANN_V2.keras",
+        "A1/Luluah/Models/Gabor_ANN/Gabor_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 16 Gabor features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; independent sigmoid ≥0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_gabor_svm",
+      "name": "Luluah Gabor SVM",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/Gabor_SVM/SVM_Best.joblib",
+        "A1/Luluah/Models/Gabor_ANN/Gabor_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 16 Gabor features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; native multilabel predict; margin only if exposed",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_gabor_knn",
+      "name": "Luluah Gabor KNN",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/Gabor_KNN/KNN_Best.joblib",
+        "A1/Luluah/Models/Gabor_ANN/Gabor_StandardScaler.joblib"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; 16 Gabor features",
+      "decoding": "Caries, Impacted, Periapical_Lesion; native multilabel predict",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "scikit-image",
+        "scikit-learn",
+        "joblib"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_cnn_plain",
+      "name": "Luluah CNN without dropout",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/CNN_No_Dropout/CNN_No_Dropout.keras"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; grayscale 256×160×1, [0,1]",
+      "decoding": "Caries, Impacted, Periapical_Lesion; independent sigmoid labels at 0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a1_dentex3_cnn_dropout",
+      "name": "Luluah CNN with dropout",
+      "task": "classification",
+      "dataset": "dentex3",
+      "input_kind": "tooth_crop",
+      "classes": [
+        "Caries",
+        "Impacted",
+        "Periapical_Lesion"
+      ],
+      "assets": [
+        "A1/Luluah/Models/CNN_With_Dropout/CNN_With_Dropout.keras"
+      ],
+      "preprocessing": "Luluah tooth preprocessing; grayscale 256×160×1, [0,1]",
+      "decoding": "Caries, Impacted, Periapical_Lesion; independent sigmoid labels at 0.5",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "TensorFlow/Keras"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1HMW-6aYA1UyTWSV2mQ0x9fc1cJw3hyKl"
+      ]
+    },
+    {
+      "id": "a2_mobilenetv2",
+      "name": "MobileNetV2",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/AISHAH/Part3_MobileNetV2_Letterbox/V2_d9cd1c60f6fb89cb_cuda_part3_cache_v1/T3_2_Final_Model/Stage2_Improved/best_model.pt"
+      ],
+      "preprocessing": "PAI lesion crop; 224 Letterbox profile",
+      "decoding": "PAI 3, 4, 5 in order; logits → softmax, highest probability",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "PyTorch",
+        "torchvision"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1d43d4m1zI5VJ7k2hXm9y2mOEG8wPXKrH",
+        "https://drive.google.com/open?id=1KymSGP30-1jW8nfsUTTzJVw9q3OWXKau",
+        "https://drive.google.com/open?id=1_i7FN2WkKffgpZu_fqU15nHcedPyCbZh"
+      ]
+    },
+    {
+      "id": "a2_resnet50",
+      "name": "ResNet50",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/JANA/HANOI_Cleaned_V2/Part_3/Part3_Final_Model/checkpoint.pt",
+        "main/Aishah/Final_Evaluation/resnet50-11ad3fa6.pth"
+      ],
+      "preprocessing": "PAI lesion crop; 224 Letterbox profile",
+      "decoding": "PAI 3, 4, 5 in order; logits → softmax, highest probability",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "PyTorch",
+        "torchvision"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1d43d4m1zI5VJ7k2hXm9y2mOEG8wPXKrH",
+        "https://drive.google.com/open?id=1KymSGP30-1jW8nfsUTTzJVw9q3OWXKau",
+        "https://drive.google.com/open?id=1kAAdoOpUNQ5k_MPeKBeUb_mzOYunNwbD"
+      ]
+    },
+    {
+      "id": "a2_efficientnet_b0",
+      "name": "EfficientNet-B0",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/Luluah/Part3/T3_2_Final_Model/Dropout/completed_stage.pth"
+      ],
+      "preprocessing": "PAI lesion crop; 224 Letterbox profile",
+      "decoding": "PAI 3, 4, 5 in order; logits → softmax, highest probability",
+      "dependencies": [
+        "Pillow",
+        "NumPy",
+        "PyTorch",
+        "torchvision"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1d43d4m1zI5VJ7k2hXm9y2mOEG8wPXKrH",
+        "https://drive.google.com/open?id=1KymSGP30-1jW8nfsUTTzJVw9q3OWXKau",
+        "https://drive.google.com/open?id=1Z_JUfJbYUadw9QNWsysJ9COikf9C_x4p"
+      ]
+    },
+    {
+      "id": "a2_yolov8n",
+      "name": "YOLOv8n",
+      "task": "detection",
+      "dataset": "hanoi",
+      "input_kind": "radiograph",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/AISHAH/Part4_YOLOv8n/HANOI_Cleaned_V2/Training/YOLOv8n_1024_V2/weights/best.pt"
+      ],
+      "preprocessing": "Full panoramic radiograph; 1024 Ultralytics Letterbox",
+      "decoding": "Original-pixel xyxy boxes, PAI grade and native score",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy",
+        "Ultralytics",
+        "OpenCV"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1j8ZWVZzq-Doqgu1euciGoaiBja6NG2Y9"
+      ]
+    },
+    {
+      "id": "a2_retinanet",
+      "name": "RetinaNet",
+      "task": "detection",
+      "dataset": "hanoi",
+      "input_kind": "radiograph",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/JANA/HANOI_Cleaned_V2/Part_4/checkpoint.pt"
+      ],
+      "preprocessing": "Full panoramic radiograph; 1024 centered gray Letterbox",
+      "decoding": "Original-pixel xyxy boxes, PAI grade and native score",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1ZzA0xnsM-jxWYyEtEMnKKOFchw6Jd-nI"
+      ]
+    },
+    {
+      "id": "a2_ssdlite320",
+      "name": "SSDLite320",
+      "task": "detection",
+      "dataset": "hanoi",
+      "input_kind": "radiograph",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/Luluah/Part4_SSDLite320/HANOI_Cleaned_V2_Letterbox_BS2_cc54d6cfb5/Training/best_ssdlite320.pth"
+      ],
+      "preprocessing": "Full panoramic radiograph; 320 centered black Letterbox",
+      "decoding": "Original-pixel xyxy boxes, PAI grade and native score",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1iL1_LBfbETpVUjPwpJya-gM1rDyN4bqB"
+      ]
+    },
+    {
+      "id": "a2_fcos",
+      "name": "FCOS",
+      "task": "detection",
+      "dataset": "hanoi",
+      "input_kind": "radiograph",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "results/Luluah/Part4_anothermodel_FCOS_ResNet50_FPN/run_01_64f2590a39/Training/best_fcos.pth"
+      ],
+      "preprocessing": "Full panoramic radiograph; 640 centered black Letterbox",
+      "decoding": "Original-pixel xyxy boxes, PAI grade and native score",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1CPZkuS4Zo6bIXKoKJFcJA78g78pZfgLu"
+      ]
+    },
+    {
+      "id": "a2_u_net_resnet18",
+      "name": "U-Net ResNet18",
+      "task": "segmentation",
+      "dataset": "lesions",
+      "input_kind": "radiograph",
+      "classes": [
+        "background",
+        "lesion"
+      ],
+      "assets": [
+        "results/AISHAH/Part5_UNet_ResNet18/Segmentation_Cleaned_V2/Training/UNet_ResNet18_Binary_V2/best.pt"
+      ],
+      "preprocessing": "Full radiograph; source H×W 512×1024; RGB, ImageNet normalization",
+      "decoding": "Background/lesion; sigmoid at 0.50; binary mask aligned to original image",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1IqtaHCxvbmZ9oA7W1BdvP9oDlYNb6BqW"
+      ]
+    },
+    {
+      "id": "a2_fcn_resnet50",
+      "name": "FCN-ResNet50",
+      "task": "segmentation",
+      "dataset": "lesions",
+      "input_kind": "radiograph",
+      "classes": [
+        "background",
+        "lesion"
+      ],
+      "assets": [
+        "results/JANA/Segmentation_Cleaned_V2/Part_5/checkpoint.pt"
+      ],
+      "preprocessing": "Full radiograph; source H×W 512×1024; RGB, ImageNet normalization",
+      "decoding": "Background/lesion; sigmoid at 0.50; binary mask aligned to original image",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1opht6w2qaeZNxU0lRbNFIrgMdHS6NDPG"
+      ]
+    },
+    {
+      "id": "a2_deeplabv3_mobilenetv3_large",
+      "name": "DeepLabV3-MobileNetV3-Large",
+      "task": "segmentation",
+      "dataset": "lesions",
+      "input_kind": "radiograph",
+      "classes": [
+        "background",
+        "lesion"
+      ],
+      "assets": [
+        "results/Luluah/Part5_DeepLabV3_MobileNetV3/Segmentation_Cleaned_V2/Training/best.pt"
+      ],
+      "preprocessing": "Full radiograph; source H×W 512×1024; RGB, ImageNet normalization",
+      "decoding": "Background/lesion; sigmoid at 0.50; binary mask aligned to original image",
+      "dependencies": [
+        "PyTorch",
+        "torchvision",
+        "Pillow",
+        "NumPy"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1KfA2olMrhk446uYpGKEcZFuy8BXASVG0"
+      ]
+    },
+    {
+      "id": "final_e2",
+      "name": "E2",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [],
+      "preprocessing": "One PAI lesion crop; all three final CNN profiles",
+      "decoding": "Weighted class probability vector; use source tie rule; return grade, weights and individual vectors",
+      "dependencies": [
+        "CNN stack",
+        "NumPy",
+        "pandas"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1V3t3uvO7Kg40MzfQsSoDQIr5NapPMAIj",
+        "https://drive.google.com/open?id=1mz3A5MHxqsrfLJrfuYQBP4mbsil-kpMI"
+      ],
+      "base_models": [
+        "a2_mobilenetv2",
+        "a2_resnet50",
+        "a2_efficientnet_b0"
+      ]
+    },
+    {
+      "id": "final_e3",
+      "name": "E3",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [],
+      "preprocessing": "One PAI lesion crop; all three final CNN profiles",
+      "decoding": "Weighted class probability vector; use source tie rule; return grade, weights and individual vectors",
+      "dependencies": [
+        "CNN stack",
+        "NumPy",
+        "pandas"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=1V3t3uvO7Kg40MzfQsSoDQIr5NapPMAIj",
+        "https://drive.google.com/open?id=1mz3A5MHxqsrfLJrfuYQBP4mbsil-kpMI"
+      ],
+      "base_models": [
+        "a2_mobilenetv2",
+        "a2_resnet50",
+        "a2_efficientnet_b0"
+      ]
+    },
+    {
+      "id": "final_r3",
+      "name": "R3",
+      "task": "classification",
+      "dataset": "hanoi",
+      "input_kind": "lesion_crop",
+      "classes": [
+        "PAI 3",
+        "PAI 4",
+        "PAI 5"
+      ],
+      "assets": [
+        "main/Aishah/Final_Evaluation/Final_Training/r3_epoch16.pt",
+        "main/Aishah/Final_Evaluation/Final_Training/normalization.pt"
+      ],
+      "preprocessing": "PAI lesion crop; deep order EfficientNet (1280), MobileNet (1280), ResNet (2048); 10 LBP features. Frozen development mean/scale.",
+      "decoding": "model.prob ordinal probabilities; lowest index within 1e−12 of maximum + 3; gate weights Deep/LBP. No active GLCM.",
+      "dependencies": [
+        "CNN stack; locked CPU head (versions below)"
+      ],
+      "sources": [
+        "https://drive.google.com/open?id=17nAHmeiEek_Dh72BFy_cCfQqAbYGwnQj",
+        "https://drive.google.com/open?id=1HiH0J-Yg32LRzBWQc-B7FOsaLP-WOTVz",
+        "https://drive.google.com/open?id=1d43d4m1zI5VJ7k2hXm9y2mOEG8wPXKrH",
+        "https://drive.google.com/open?id=1C2FUJawX__IQCJ56sGpThcuP4JccXxOx"
+      ],
+      "base_models": [
+        "a2_mobilenetv2",
+        "a2_resnet50",
+        "a2_efficientnet_b0"
+      ]
+    }
+  ],
+  "artifacts": {
+    "A1/Aishah/Models/LBP_ANN/lbp_ann.joblib": {
+      "drive_id": "1ZQ3dyOIdMEfWZGOuIPMFy5tCwBEX4udG",
+      "sha256": "812cd79f1a7f24b9d13b69bb93e33cbb8208147b64dc094e28aaf8af26992059",
+      "bytes": 29189
+    },
+    "A1/Aishah/Models/LBP_SVM/lbp_svm.joblib": {
+      "drive_id": "1V84KXiZ-7CepHzNz1EHCbEsh45_uLbId",
+      "sha256": "9bbd50927cabf57d0d1efb252549876d096049f1173f1be7a314c8b695aa2c03",
+      "bytes": 409029
+    },
+    "A1/Aishah/Models/LBP_KNN/lbp_knn.joblib": {
+      "drive_id": "1A8hFAv0j5x5_FxMgkgF9Vj045XY9JAKH",
+      "sha256": "84e4e167dd9a583b7089dfa30d229062d3f9f277cdf10b6888dc8f84db73acac",
+      "bytes": 693024
+    },
+    "A1/Aishah/Models/ORB_ANN/orb_ann.joblib": {
+      "drive_id": "1mSUNyfRgowCx2Z8YeJlGWJnrpJCDpFXE",
+      "sha256": "94e4f62b6850d1bc15913aae4ac6ed8554363de948c46c6eab0a94ebcf55765d",
+      "bytes": 35125
+    },
+    "A1/Aishah/ORB_Features/orb_features.npz": {
+      "drive_id": "1BvIXe2dT5ATbSFWdQ_NKMarTvN12ceAI",
+      "sha256": "b92b83536fda2fe47ae22a9fcdfde10ea3a66ece5b0d3f7424d17d6a7bac38a1",
+      "bytes": 373056
+    },
+    "A1/Aishah/Models/ORB_SVM/orb_svm.joblib": {
+      "drive_id": "1P-vH-9VgA7xY4SObBcBaALeVnkQhDWz0",
+      "sha256": "8d838838318947fae327d76f4c5cd08f8852db7442894936fd5b27b4b86b433f",
+      "bytes": 1176517
+    },
+    "A1/Aishah/Models/ORB_KNN/orb_knn.joblib": {
+      "drive_id": "1XR_UNFrOAfc0HRT3NFO284lXA6zYBU8Q",
+      "sha256": "eaae460dafb2ce36f133cd4472e4f9fa8fe6571458fdb9fd27b2aeb795d9c477",
+      "bytes": 643950
+    },
+    "A1/Aishah/Models/CNN_No_Dropout/cnn_no_dropout.pt": {
+      "drive_id": "1mAsiNwi44TO0vAWpVKsG_K20F-aBn1x8",
+      "sha256": "6a37e56b121b6846604b663a241fc954ab04d27ecc92405401b2cef42e28d4e6",
+      "bytes": 95285
+    },
+    "A1/Aishah/Models/CNN_With_Dropout/cnn_dropout.pt": {
+      "drive_id": "1XCSJshIhiWRmjA73W7JuYIFcrY1ofsIB",
+      "sha256": "7aeb30a852f203a244bcb593651d5e45c8713555922e5e68b5285752777dd332",
+      "bytes": 95173
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/ann_lbp.keras": {
+      "drive_id": "1Q77AoT76ICgl7DYLTwLhxXjbwpge0Pau",
+      "sha256": "f1e872c21c6006e0dc1e887e7265cbd6f4f1a2113f9f7efcbe31e9f168de4cbd",
+      "bytes": 375175
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_lbp.joblib": {
+      "drive_id": "1N1ng11s8_qaIabqV2dmK1_tvYItIvGMQ",
+      "sha256": "ba5e8a8755c9043b24b848b2b7b22d8a37a1d89d1ff55a3c9168960fd1193d9f",
+      "bytes": 6324529
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/knn_lbp.joblib": {
+      "drive_id": "1smLBZzl4JkNFqoB2zg_Z-LSb65b9CCFl",
+      "sha256": "8a9254417870571d09e13ed4a7f2a41d647ec49ea077ff07264f6c4fb321c575",
+      "bytes": 1759137
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/ann_orb.keras": {
+      "drive_id": "1We0M8Og-B-Vg_nMfnWGcSE45xfsV19h1",
+      "sha256": "6bd91a33b29c95be343b51374d31dfdf745d8bb7520508e859b0904214d83d8f",
+      "bytes": 1702289
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/svm_orb.joblib": {
+      "drive_id": "1sArZBvAsKt3JvfNRp5xwyoj20e3H5BJB",
+      "sha256": "e03fabb5d8f194dd86dd95ed763bfa3ada781cebc2b1ac8f9b9a5e070bb34455",
+      "bytes": 61332449
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/knn_orb.joblib": {
+      "drive_id": "1qVm-BENCPOcoZUa-vY00Edqbh-n-fVVA",
+      "sha256": "e79aee7eb46d735033886f24ba2d759ea28e2fa3a481d2d1ef9a044a6a746800",
+      "bytes": 10800033
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/cnn/cnn_no_dropout_best.keras": {
+      "drive_id": "12LekZYyxjQ7yns8BwdMJbqKx1npklL0J",
+      "sha256": "ad7211f49766485d5d7106f96daac39a8749b488f5fe3d67c95caf4377c8e7ca",
+      "bytes": 1259644
+    },
+    "A1/Jana/SourceCode/Dentex/checkpoints and Results/cnn/cnn_dropout_best.keras": {
+      "drive_id": "1htUmS-mk4-p5UgXUvUAIGmPPmulyeZfe",
+      "sha256": "19e17be89bc59096cb8585ada91bb23b888220c4d16d99b3c889f9276f3fecc2",
+      "bytes": 1261803
+    },
+    "A1/Luluah/Models/HOG_ANN/ANN_V3.keras": {
+      "drive_id": "13vxjMs-rT4jGQK8GvYC5jsmNDXL7L8wE",
+      "sha256": "2eea79329a0b0bb46ca982afc6abcf694a11ab94411e078dbc08ec563de7f473",
+      "bytes": 16337245
+    },
+    "A1/Luluah/Models/HOG_ANN/HOG_StandardScaler.joblib": {
+      "drive_id": "14AiIRE19fyV2uEZNsW7pAmePGrTWEnzq",
+      "sha256": "67e3916686544affa9ba65744f5498cb3c5f64cc01fe1bdc6b912e8a58db167a",
+      "bytes": 509511
+    },
+    "A1/Luluah/Models/HOG_SVM/SVM_V1.joblib": {
+      "drive_id": "1QMwRFWdrL6E3t_dCS7A_ebFUa7iyqG5d",
+      "sha256": "fe57e6d533d8def9b31df70f823095875e7d8d2aa45454beba43ea0f92afc1c3",
+      "bytes": 510835
+    },
+    "A1/Luluah/Models/HOG_KNN/KNN_Best.joblib": {
+      "drive_id": "1k2yo8NSJMPKmiKtwfMbeCcYvrw073OMb",
+      "sha256": "9ec38a6ed21b9673cf0177f675b4a0d72fe04b777cfe321d831331311378527c",
+      "bytes": 293207956
+    },
+    "A1/Luluah/Models/Gabor_ANN/ANN_V2.keras": {
+      "drive_id": "1LH07rfpiVjb4ld4qnoVZkqSMfl66EXGg",
+      "sha256": "924f765448ce8c4040358282a744c9878bbf5e4e6f3b20a34d33e142a187e01a",
+      "bytes": 64838
+    },
+    "A1/Luluah/Models/Gabor_ANN/Gabor_StandardScaler.joblib": {
+      "drive_id": "1pVqOThRYMd0inilp-Ld5mADFsTFIaVhD",
+      "sha256": "34de65fc1b29de11605554bcef967267e9837ea089bc08dfed051235ce441263",
+      "bytes": 999
+    },
+    "A1/Luluah/Models/Gabor_SVM/SVM_Best.joblib": {
+      "drive_id": "19QaJPj-n_EtGDhJWmqvUc3TFunXLYyDM",
+      "sha256": "bd88f30d0effc92c549f111a7254036d700d35a3ebdffcd1d15281618930c118",
+      "bytes": 2371
+    },
+    "A1/Luluah/Models/Gabor_KNN/KNN_Best.joblib": {
+      "drive_id": "1ijS6Mj4ufmG3kbLcfHMOwgneiQ9Qn2lz",
+      "sha256": "ea756fa5124f03bc9acf9463a14d087527852011e167e0a336984a17f65c8063",
+      "bytes": 305044
+    },
+    "A1/Luluah/Models/CNN_No_Dropout/CNN_No_Dropout.keras": {
+      "drive_id": "1ZSh2u49fHOGhYeyUZxwyESblC2VZ8t9C",
+      "sha256": "2eb8f34082148b926703cd24e1132a6ffb9bc77c6367f9eaa03737cc7c127bda",
+      "bytes": 1258870
+    },
+    "A1/Luluah/Models/CNN_With_Dropout/CNN_With_Dropout.keras": {
+      "drive_id": "1-P9ekBhy3hGj8m3AkQwSwfDbI7Cv_5dV",
+      "sha256": "f9bb383418243ba4fcc35f001b11365f03763f35122a112fc66e94762e45e5fd",
+      "bytes": 1261036
+    },
+    "results/AISHAH/Part3_MobileNetV2_Letterbox/V2_d9cd1c60f6fb89cb_cuda_part3_cache_v1/T3_2_Final_Model/Stage2_Improved/best_model.pt": {
+      "drive_id": "1i7NO61iHi9_EBVR7gnivZT5u5ha-gn-n",
+      "sha256": "0e3d19976a72cc34cbeee3c17926424efe3d3ca57f043072cb794ea8c0805001",
+      "bytes": 9144971
+    },
+    "results/JANA/HANOI_Cleaned_V2/Part_3/Part3_Final_Model/checkpoint.pt": {
+      "drive_id": "1u1z_Wms3fDvXK6X2iirUwrVlFZPF_wYt",
+      "sha256": "8c51f2c506a08e4981299f4309b1a1b616a5c4b16ea76f4fd807640ea26c9210",
+      "bytes": 53673845
+    },
+    "main/Aishah/Final_Evaluation/resnet50-11ad3fa6.pth": {
+      "drive_id": "1aRFlPgcRxdGrTwRHtNWQiO_sm11AVvEE",
+      "sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+      "bytes": 102540417
+    },
+    "results/Luluah/Part3/T3_2_Final_Model/Dropout/completed_stage.pth": {
+      "drive_id": "1oEFyAUsZ7a70n188wR95BDS8fZz3DgYd",
+      "sha256": "4df0b8baf590a6e8c92874c8d49bfe82ffea7bf1fb7a79a34b518faa625d4a10",
+      "bytes": 16329567
+    },
+    "results/AISHAH/Part4_YOLOv8n/HANOI_Cleaned_V2/Training/YOLOv8n_1024_V2/weights/best.pt": {
+      "drive_id": "1cHBMl4IrIsO12h1e2xBAfrrcnO8pnXAd",
+      "sha256": "0edd2b988ee447441b9cd1d8e620f9a6876d7e3373b20107f6d47a95579ef9ae",
+      "bytes": 6274602
+    },
+    "results/JANA/HANOI_Cleaned_V2/Part_4/checkpoint.pt": {
+      "drive_id": "1mrLb_pbRiHFYeuGCFokhfQ1Zvg4Vfy0u",
+      "sha256": "2cc02497c61ab89d3ce1e8a0f2fe344f5aa3e4e77bf4e7d686b14c13c4417f8c",
+      "bytes": 386472186
+    },
+    "results/Luluah/Part4_SSDLite320/HANOI_Cleaned_V2_Letterbox_BS2_cc54d6cfb5/Training/best_ssdlite320.pth": {
+      "drive_id": "1mNTiIh2huKlyeEWLeLJnT1oWNr4Y60KX",
+      "sha256": "c9bb5b2eeb49ac8fd7cb993e5949d7b90e4eca90ab0ba3b102986a95753d45be",
+      "bytes": 9247575
+    },
+    "results/Luluah/Part4_anothermodel_FCOS_ResNet50_FPN/run_01_64f2590a39/Training/best_fcos.pth": {
+      "drive_id": "1ooS7L6ZcHJlpWJ__RcmT8PFUuPolAVH3",
+      "sha256": "98f564aa3e383849e15b71e5d8877f8c5f52510eafdc524688685f36e85007bd",
+      "bytes": 128808779
+    },
+    "results/AISHAH/Part5_UNet_ResNet18/Segmentation_Cleaned_V2/Training/UNet_ResNet18_Binary_V2/best.pt": {
+      "drive_id": "1GjKNsVMB_I1-qFlFlhA3pSpYDNj4Gwsg",
+      "sha256": "883eff4cbdabcc8e47641906bb83300911e2026d1bc40d91354bcfdc5f11f45d",
+      "bytes": 57403295
+    },
+    "results/JANA/Segmentation_Cleaned_V2/Part_5/checkpoint.pt": {
+      "drive_id": "18xhjl61yBIvUBOO-z1TtbD3KRX0_Un8K",
+      "sha256": "bb3b0594e9944008105fc6d2e6d46ba5214ffdf260d07eda7b89f453e28ed1ee",
+      "bytes": 527945437
+    },
+    "results/Luluah/Part5_DeepLabV3_MobileNetV3/Segmentation_Cleaned_V2/Training/best.pt": {
+      "drive_id": "14XLLc89fORMaPQDqCuxerw4M9nUlMnFh",
+      "sha256": "8bd5cca4e71a310c877043961497e7a2f529dfdecbcd089de64fca199a2a87e6",
+      "bytes": 44284557
+    },
+    "main/Aishah/Final_Evaluation/Final_Training/r3_epoch16.pt": {
+      "drive_id": "1eB0erwQo6gkaEU5CEvl4sQzepFl49W0V",
+      "sha256": "ea357ae1a425f489e0b6cb601caebb60d8ecd7590e943ebfc952c3b84d9cc567",
+      "bytes": 2439337
+    },
+    "main/Aishah/Final_Evaluation/Final_Training/normalization.pt": {
+      "drive_id": "1ojWeOH82nJgeFd8_6iF_sPDHXREiit6K",
+      "sha256": "f9ac980077b03bf91a43f0b77d46a10aaa32ed330123322f009a84645bfaf44e",
+      "bytes": 38672
+    }
+  }
+}
