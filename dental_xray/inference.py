@@ -222,8 +222,8 @@ def analyze(image, model_id: str, **options):
     return _service().analyze(image, model_id, **options)
 
 
-def compare_models(image, model_ids: list[str], **options):
+def compare_models(image, model_ids: list[str], *, service: InferenceService | None = None, **options):
     input_kind = options.pop("input_kind", None)
     if options:
         raise TypeError(f"Unexpected options: {', '.join(options)}")
-    return _service().compare(model_ids, image, input_kind)
+    return (service or _service()).compare(model_ids, image, input_kind)

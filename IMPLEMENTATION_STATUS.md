@@ -17,7 +17,7 @@ The Assignment Resources and Final Project Drive sources were inspected in the e
 
 ## Real checkpoint verification
 
-The opt-in all-model suite tested all 37 configurations using CPU and audited development crops/radiographs. Final test run: **9 tests discovered; 8 passed; 1 skipped**. The single skip is the older opt-in CNN test because the newer all-model suite already exercises those final CNNs and adds R3 parity. The integration suite itself passed all registered models, final CNN/R3 parity, E2/E3 numerical consistency, compatible classification/detection/segmentation comparisons, panorama-as-crop rejection, output mapping, bounding-box bounds, original-size mask/overlay, and repeated inference.
+The opt-in all-model suite tested all 37 configurations using CPU and audited development crops/radiographs. The final combined backend/UI test run: **20 tests discovered; 19 passed; 1 skipped**. The single skip is the older opt-in CNN test because the newer all-model suite already exercises those final CNNs and adds R3 parity. The integration suite itself passed all registered models, final CNN/R3 parity, E2/E3 numerical consistency, compatible classification/detection/segmentation comparisons, panorama-as-crop rejection, output mapping, bounding-box bounds, original-size mask/overlay, and repeated inference.
 
 - Assignment 1: all 24 classical and CNN configurations passed. HANOI SVMs return native decision scores because their saved models do not support probability estimation.
 - Assignment 2 classifiers: MobileNetV2, ResNet50 and EfficientNet-B0 passed saved pooled-feature/probability parity checks.
@@ -53,10 +53,20 @@ For a full radiograph use a detector/segmenter and `input_kind="radiograph"`. Mo
 
 ## Final validation and delivery
 
-- Final opt-in test: `9` tests, `8` passed, `1` optional legacy checkpoint parity test skipped; the all-model integration and reference tests passed.
+- Final combined opt-in test: `20` tests, `19` passed, `1` optional legacy checkpoint parity test skipped; all 37 backend configurations and all 11 Streamlit UI tests passed.
 - `git diff --check`: passed.
 - `python -m compileall -q dental_xray tests examples scripts`: passed.
-- Default test suite: 9 discovered, 4 passed, 5 skipped (artifact-dependent integration methods and the optional legacy CNN test).
+- Default test suite: 20 discovered, 9 passed, 11 skipped (artifact-dependent backend/UI methods and the optional legacy CNN test).
 - GPU: not tested (CUDA unavailable).
 - Google Drive destination confirmed as the existing `02_Unified_Program/` child of the Final Project folder. The 45 KB source/documentation bundle was uploaded and verified by Drive metadata at [CPCS432_Unified_Program_Deliverables.zip](https://drive.google.com/file/d/1vLKuSjOeZsRqAhMPnEi5mVzwk_G5bnUT/view?usp=drivesdk). The bundle excludes checkpoints, datasets, development samples and caches.
 - `IMPLEMENTATION_STATUS.md` is also uploaded and verified in the same Drive destination. No checkpoints, datasets, samples, credentials or caches are intended for the Git commit.
+
+## Streamlit application implementation
+
+- Added root `streamlit_app.py`, light-only theme configuration, and `requirements-app.txt`.
+- Added Analyze, Compare Models, and searchable Model Library sections backed by the existing 37-entry registry and inference APIs. Classification choices are grouped by dataset/input/class contract. Compare selections use compatible registry groups, and the backend performs a second compatibility validation.
+- The frontend caches one `InferenceService`, retains the backend’s lazy model loading/LRU behavior, and runs only on explicit button clicks. Missing local artifacts disable inference and are reported clearly. Ensemble and R3 availability also depends on their registered base-model files. Result renderers consume the documented classification, detection PNG/box, and segmentation mask/overlay schemas.
+- UI verification with Streamlit 1.68.0 `AppTest`: eleven tests passed, including real uploaded-image inference through MobileNetV2, compatible MobileNetV2/ResNet50 comparison, E3 member/voting display, R3 gate display, YOLOv8n detection rendering, and U-Net segmentation rendering. Light theme, page navigation, task-specific filters, availability state, invalid upload handling, and model library all rendered without app exceptions.
+- Combined backend/UI run: 17 tests, 16 passed, 1 skipped (the redundant optional CNN parity test). The backend all-model loop exercised all 37 checkpoints; real UI tests exercised classification, comparison, detection, and segmentation. The default no-checkpoint run reports 17 tests, 8 passed and 9 expected artifact-dependent tests skipped.
+- Exact commands: `streamlit run streamlit_app.py`; UI tests: `python -m unittest discover -s tests -p 'test_streamlit_app.py' -v`. Real UI checkpoint test environment is described in `docs/STREAMLIT_APP.md`.
+- The app remains a research interface; it makes no clinical accuracy claims. Backend GPU verification remains NOT TESTED.

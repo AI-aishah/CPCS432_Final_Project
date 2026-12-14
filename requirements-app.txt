@@ -1,0 +1,2 @@
+# Streamlit presentation layer. Backend dependencies are in requirements.txt.
+streamlit>=1.50,<2
