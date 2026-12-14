@@ -25,8 +25,8 @@ st.markdown(
       .block-container { max-width: 1180px; padding-top: 2rem; padding-bottom: 3rem; }
       h1, h2, h3 { color: #173d49; letter-spacing: -0.02em; }
       [data-testid="stMetric"] { background: white; border: 1px solid #e2e9ec; padding: 1rem; border-radius: .55rem; }
-      div.stButton > button[kind="primary"] { background: #126e82; border-color: #126e82; }
-      div.stButton > button[kind="primary"]:hover { background: #0f5f70; border-color: #0f5f70; }
+      div.stButton > button[kind="primary"] { background: #126e82; border-color: #126e82; color: #ffffff; }
+      div.stButton > button[kind="primary"]:hover { background: #0f5f70; border-color: #0f5f70; color: #ffffff; }
       [data-testid="stDataFrame"] { border: 1px solid #e2e9ec; border-radius: .45rem; }
       .app-note { color: #667780; font-size: .9rem; }
     </style>
