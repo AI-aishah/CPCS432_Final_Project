@@ -1,0 +1,2 @@
+# Optional: needed for the Assignment 1 Keras CNN checkpoints.
+tensorflow-cpu>=2.20

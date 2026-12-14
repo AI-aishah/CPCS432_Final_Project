@@ -21,7 +21,11 @@ class Segmenter:
             model = UNetResNet18()
             state = "model_state_dict"
         elif key == "a2_fcn_resnet50":
-            model = segmentation.fcn_resnet50(weights=None, weights_backbone=None, num_classes=1, aux_loss=False)
+            from torchvision.models import resnet50
+            from torchvision.ops.misc import FrozenBatchNorm2d
+            from torchvision.models.segmentation.fcn import _fcn_resnet
+            backbone = resnet50(weights=None, norm_layer=FrozenBatchNorm2d)
+            model = _fcn_resnet(backbone, num_classes=1, aux=False)
             state = "best_model"
         else:
             model = segmentation.deeplabv3_mobilenet_v3_large(weights=None, weights_backbone=None, num_classes=1, aux_loss=False)
@@ -35,8 +39,6 @@ class Segmenter:
         import torch
         from torchvision.transforms import functional as tf
         rgb = image.convert("RGB")
-        if rgb.size != (1024, 512):
-            raise ValueError("Segmentation requires the original 1024-wide × 512-high radiograph")
         x = tf.normalize(tf.to_tensor(rgb), [0.485,0.456,0.406], [0.229,0.224,0.225])
         with torch.inference_mode():
             logits = self.model(x.unsqueeze(0).to(self.device))

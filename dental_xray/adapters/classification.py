@@ -104,23 +104,43 @@ class AssignmentOne:
                 probs = self.model(x, training=False).numpy()[0]
             return {"labels": [l for l,p in zip(labels,probs,strict=True) if p >= 0.5],
                     "probabilities": named(labels, probs)}
-        pred = self.model.predict(x)[0]
+        # Some source Joblib pipelines were serialized by scikit-learn 1.9.1.
+        # scikit-learn 1.6.1's Pipeline fitted-state check rejects their valid
+        # fitted child estimators. Apply the saved fitted steps directly; this
+        # uses the original scaler/classifier parameters without changing them.
+        estimator = self.model
+        if hasattr(self.model, "steps"):
+            for _, step in self.model.steps[:-1]:
+                x = step.transform(x)
+            estimator = self.model.steps[-1][1]
+        pred = estimator.predict(x)[0]
         if dataset == "hanoi":
             if list(self.model.classes_) != labels:
                 raise ValueError("Estimator class order mismatch")
             result = {"label": str(pred)}
         else:
             result = {"labels": [l for l,v in zip(labels,pred,strict=True) if v]}
-        if hasattr(self.model, "predict_proba"):
-            raw = self.model.predict_proba(x)
-            if isinstance(raw, list):
-                probs = [p[0, list(c).index(1)] if 1 in c else 0
-                         for p,c in zip(raw,self.model.classes_,strict=True)]
-            else:
-                probs = raw[0]
-            result["probabilities"] = named(labels, probs)
-        elif hasattr(self.model, "decision_function"):
-            result["decision_scores"] = named(labels, self.model.decision_function(x)[0])
+        if hasattr(estimator, "predict_proba"):
+            try:
+                raw = estimator.predict_proba(x)
+            except Exception as exc:
+                # Saved HANOI SVC models have probability=False. Their native
+                # output is a decision margin, never a calibrated probability.
+                from sklearn.exceptions import NotFittedError
+                if not isinstance(exc, NotFittedError) or "probability=False" not in str(exc):
+                    raise
+                raw = None
+            if raw is not None:
+                if isinstance(raw, list):
+                    probs = [p[0, list(c).index(1)] if 1 in c else 0
+                             for p,c in zip(raw,estimator.classes_,strict=True)]
+                else:
+                    probs = raw[0]
+                result["probabilities"] = named(labels, probs)
+            elif hasattr(estimator, "decision_function"):
+                result["decision_scores"] = named(labels, estimator.decision_function(x)[0])
+        elif hasattr(estimator, "decision_function"):
+            result["decision_scores"] = named(labels, estimator.decision_function(x)[0])
         elif hasattr(self.model, "estimators_"):
             result["decision_scores"] = named(labels, [m.decision_function(x)[0] for m in self.model.estimators_])
         return result

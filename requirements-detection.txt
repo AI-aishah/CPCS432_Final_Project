@@ -1,0 +1,2 @@
+# Optional: needed for the Assignment 2 YOLOv8n checkpoint.
+ultralytics>=8.3
