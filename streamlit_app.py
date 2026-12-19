@@ -361,6 +361,8 @@ def _show_comparison_item(result: dict, model: dict, image: Image.Image) -> None
 
 
 def _friendly_error(exc: Exception) -> str:
+    import traceback
+    traceback.print_exception(type(exc), exc, exc.__traceback__)
     if isinstance(exc, FileNotFoundError):
         return "The selected model’s checkpoint or supporting artifact is missing. Set DENTAL_XRAY_ARTIFACT_ROOT and check the artifact setup guide."
     if isinstance(exc, (ValueError, TypeError)):
