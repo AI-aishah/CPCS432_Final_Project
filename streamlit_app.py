@@ -47,9 +47,15 @@ st.markdown(
 )
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(
+    show_spinner="Preparing dental X-ray model artifacts..."
+)
 def get_service() -> InferenceService:
     """Cache one lazy backend service across Streamlit reruns."""
+    from dental_xray.artifact_setup import ensure_artifacts
+
+    ensure_artifacts()
+
     return InferenceService()
 
 
