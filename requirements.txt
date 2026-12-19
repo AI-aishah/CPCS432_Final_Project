@@ -4,12 +4,13 @@ scikit-learn==1.9.1
 scikit-image>=0.23
 opencv-python-headless>=4.9
 joblib>=1.3
-# The inference service supports CPU-only deployment. Use the matching CPU
-# wheels so Community Cloud does not install large CUDA runtime packages.
+# CPU PyTorch wheels keep the local demo installation independent of CUDA.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.6.0+cpu
 torchvision==0.21.0+cpu
+streamlit>=1.50,<2
+pandas>=2.2
 
-# Streamlit Community Cloud installs this root file. Include the UI dependency
-# file here while keeping it separately usable for local setups.
--r requirements-app.txt
+# Optional model families are included so the full registry can be loaded.
+tensorflow-cpu>=2.20
+ultralytics>=8.3

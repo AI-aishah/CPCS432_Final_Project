@@ -1,12 +1,12 @@
-# Dental X-ray AI Research Demo
+# CPCS432 Dental X-ray AI
 
-A Python inference backend and minimalist Streamlit interface for the CPCS432 dental X-ray project. The registry describes 37 trained configurations across classification, detection, segmentation, and ensemble tasks. Models load only when selected.
+A research inference backend and Streamlit demo for dental X-ray classification, object detection, and lesion segmentation. The application uses the trained model configurations in the registry and loads checkpoints on demand from external storage.
 
-This is a research demonstration, not a clinically validated diagnostic system. Model checkpoints, source datasets, and annotation references are stored separately and are not included in this repository.
+This project is a research demonstration, not a clinically validated diagnostic system. Model weights and source datasets are not included in this repository.
 
-## Install and run
+## Run locally
 
-Use Python 3.12. Install the core backend and Streamlit dependencies:
+Use Python 3.12 and install the dependencies:
 
 ```bash
 python -m venv .venv
@@ -15,25 +15,18 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-TensorFlow/Keras classification models and YOLOv8n have optional dependencies:
-
-```bash
-python -m pip install -r requirements-a1.txt       # Assignment 1 CNNs
-python -m pip install -r requirements-detection.txt # YOLOv8n
-```
-
-Place the original, verified model artifacts in an external directory that preserves the paths listed in `dental_xray/models.json`, then configure the root and start the app:
+Set `DENTAL_XRAY_ARTIFACT_ROOT` to the local directory containing the project checkpoints and preprocessing artifacts, preserving the relative paths listed in `dental_xray/models.json`:
 
 ```bash
 export DENTAL_XRAY_ARTIFACT_ROOT=/path/to/project-artifacts
 streamlit run streamlit_app.py
 ```
 
-The app provides **Analyze**, **Compare Models**, and **Model Library**. Classification accepts compatible lesion or tooth crops; detection and segmentation require full radiographs. Inference runs only after the user submits the form.
+The interface provides **Analyze**, **Compare Models**, and **Model Library**. Classification requires a compatible lesion or tooth crop. Detection and segmentation require a full radiograph. Models are loaded only when selected.
 
 ## Demo samples
 
-The development sample collection is kept outside Git because dataset redistribution and privacy permissions are not established. If you have authorized access, place the sample images in this layout and select them in the app:
+Development sample images are kept outside Git because redistribution permission has not been confirmed. Authorized local copies can be placed in this structure and uploaded through the application:
 
 ```text
 demo_samples/
@@ -56,9 +49,9 @@ demo_samples/
     └── LESIONS_Segmentation_002_PeriapicalLesion.png
 ```
 
-Use only authorized development samples; do not use the held-out test split for demonstrations or verification. Ground-truth comparison cards are available only for the exact development images with locally configured references. See `docs/STREAMLIT_APP.md` for input details.
+The local collection contains 12 images: two DENTEX3 crops, two DENTEX4 crops, three HANOI lesion crops, three HANOI radiographs, and two LESIONS radiographs. Use development samples only; do not use held-out data for demonstrations. Ground-truth quality cards are shown only when matching reference annotations are configured locally.
 
-## Python API
+## Python interface
 
 ```python
 from PIL import Image
@@ -73,16 +66,4 @@ result = service.analyze(
 )
 ```
 
-Use `input_kind="radiograph"` with detection or segmentation models. See [API documentation](docs/API.md) for comparison, output formats, and the complete interface.
-
-## Verification and reproducibility
-
-Run the default test suite:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Checkpoint-backed tests require the external artifacts and development samples. Their setup and exact command are documented in `VERIFICATION_REPORT.md` and `IMPLEMENTATION_STATUS.md`. Verification records and model metadata are in `dental_xray/verification.json` and `dental_xray/models.json`.
-
-See [artifact setup](docs/ARTIFACTS.md), [verification results](VERIFICATION_REPORT.md), [performance measurements](PERFORMANCE_REPORT.md), and [implementation summary](docs/IMPLEMENTATION_SUMMARY.md). GPU execution was not verified. Timings are operational observations, not benchmarks; no clinical performance claim is made.
+See [API usage](docs/API.md), [artifact setup](docs/ARTIFACTS.md), and [Streamlit configuration](docs/STREAMLIT_APP.md). For deployment constraints, see [Community Cloud notes](docs/STREAMLIT_CLOUD_DEPLOYMENT.md).
