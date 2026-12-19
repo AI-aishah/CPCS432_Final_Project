@@ -1,7 +1,47 @@
-# Model artifact setup
 
-The machine-readable registry is `dental_xray/models.json`. Each model lists its dataset, task, input kind, ordered classes, preprocessing, decoding, dependencies, source references, and Drive-relative asset paths. Keep the Drive folder layout beneath one local root and set `DENTAL_XRAY_ARTIFACT_ROOT` to that root.
+# Model Artifact Setup
 
-`ModelRegistry.resolve(model_id)` checks required listed assets before loading. Some adapters also consume supporting artifacts (for example the HANOI ORB visual vocabulary, DENTEX scalers, and the ResNet ImageNet base); keep those in the audited locations described by the source implementation. The API reports artifact availability dynamically, and the verification matrix is separate from availability: a present file is not proof of successful loading or inference.
+## Artifact Verification
 
-Never commit datasets, checkpoints, credentials, patient images, temporary caches, or generated inference samples. The required Drive `02_Unified_Program/` destination is external to this Git repository.
+The artifact archive is verified using SHA-256 before extraction.
+
+**Archive:** `CPCS432_All_Model_Artifacts.zip`
+
+**SHA-256:**
+```text
+70d3e271c14ca9fe2842a85f3e07ec4215719b9f8fb769f28ea3c2fbe8fcf527
+```
+
+The verification and extraction process is implemented in `dental_xray/artifact_setup.py`.
+
+## Cache Location
+
+Verified artifacts are stored at:
+
+```text
+~/.cache/cpcs432/v1.0.0-models
+```
+
+The setup utility reuses a valid existing cache.
+
+## Artifact Structure
+
+Artifact paths must match those defined in `dental_xray/models.json`.
+
+Some configurations require additional files alongside their checkpoints, such as:
+
+- ORB visual vocabularies.
+- Feature scalers and transformers.
+- Pretrained backbone weights.
+- Ensemble and feature-fusion parameters.
+
+These supporting files are necessary for reproducing the original inference pipelines.
+
+## Troubleshooting
+
+- **Missing artifact:** Confirm that the required file exists at its registered relative path.
+- **Download failure:** Check internet access and GitHub Release availability.
+- **Checksum mismatch:** Remove the incomplete archive and retry.
+- **Model loading failure:** Check library compatibility and supporting dependencies.
+
+Successful artifact verification confirms file integrity, not model accuracy or clinical validity.
