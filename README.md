@@ -1,63 +1,88 @@
-# CPCS432 Dental X-ray Research Demo
+# Dental X-ray AI Research Demo
 
-This repository contains the inference backend and a minimal Streamlit research application. Checkpoints and datasets remain in external storage; the Google Drive `02_Unified_Program/` folder is the shared-deliverable destination and is not a repository directory.
+A Python inference backend and minimalist Streamlit interface for the CPCS432 dental X-ray project. The registry describes 37 trained configurations across classification, detection, segmentation, and ensemble tasks. Models load only when selected.
 
-## Setup
+This is a research demonstration, not a clinically validated diagnostic system. Model checkpoints, source datasets, and annotation references are stored separately and are not included in this repository.
 
-Use Python 3.12 and install `requirements.txt` and `requirements-app.txt` in a clean virtual environment. TensorFlow CPU and Ultralytics are optional additions for the Assignment 1 Keras CNNs and YOLOv8n respectively; install `requirements-a1.txt` and `requirements-detection.txt` when using those models. The audited Joblib artifacts were serialized by scikit-learn 1.9.1; use that version where available to avoid cross-version warnings. Checkpoint compatibility depends on the original artifact versions.
+## Install and run
+
+Use Python 3.12. Install the core backend and Streamlit dependencies:
 
 ```bash
-python -m pip install -r requirements.txt -r requirements-app.txt
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-Place the audited Drive artifacts under a local artifact root preserving the relative paths in `dental_xray/models.json`, then set:
+TensorFlow/Keras classification models and YOLOv8n have optional dependencies:
+
+```bash
+python -m pip install -r requirements-a1.txt       # Assignment 1 CNNs
+python -m pip install -r requirements-detection.txt # YOLOv8n
+```
+
+Place the original, verified model artifacts in an external directory that preserves the paths listed in `dental_xray/models.json`, then configure the root and start the app:
 
 ```bash
 export DENTAL_XRAY_ARTIFACT_ROOT=/path/to/project-artifacts
-```
-
-No datasets or checkpoints belong in Git. See [API documentation](docs/API.md) and [artifact setup](docs/ARTIFACTS.md).
-
-## Run the Streamlit application
-
-After configuring the artifact root and installing the application dependencies:
-
-```bash
 streamlit run streamlit_app.py
 ```
 
-The app provides Analyze, Compare Models, and Model Library sections. It uses the backend registry and inference service, caches one service resource across reruns, and calls inference only when the user presses an analysis button. Missing external artifacts are shown as unavailable rather than substituted.
+The app provides **Analyze**, **Compare Models**, and **Model Library**. Classification accepts compatible lesion or tooth crops; detection and segmentation require full radiographs. Inference runs only after the user submits the form.
 
-See [Streamlit app setup and behavior](docs/STREAMLIT_APP.md). UI smoke tests run with:
+## Demo samples
 
-```bash
-python -m unittest discover -s tests -p 'test_streamlit_app.py' -v
+The development sample collection is kept outside Git because dataset redistribution and privacy permissions are not established. If you have authorized access, place the sample images in this layout and select them in the app:
+
+```text
+demo_samples/
+├── DENTEX3/Classification/
+│   ├── DENTEX3_Classification_001_Caries.png
+│   └── DENTEX3_Classification_002_Impacted.png
+├── DENTEX4/Classification/
+│   ├── DENTEX4_Classification_001_Impacted.png
+│   └── DENTEX4_Classification_002_PeriapicalLesion.png
+├── HANOI/Classification/
+│   ├── HANOI_Classification_001_PAI3.png
+│   ├── HANOI_Classification_002_PAI4.png
+│   └── HANOI_Classification_003_PAI5.png
+├── HANOI/Detection/
+│   ├── HANOI_Detection_001_PAI3.png
+│   ├── HANOI_Detection_002_PAI4.png
+│   └── HANOI_Detection_003_PAI4_PAI5.png
+└── LESIONS/Segmentation/
+    ├── LESIONS_Segmentation_001_PeriapicalLesion.png
+    └── LESIONS_Segmentation_002_PeriapicalLesion.png
 ```
 
-To additionally exercise real uploaded-image classification, comparison, detection and segmentation paths, set `DENTAL_XRAY_RUN_STREAMLIT_CHECKPOINT_TESTS=1` and the artifact/sample environment variables described in `IMPLEMENTATION_STATUS.md`.
+Use only authorized development samples; do not use the held-out test split for demonstrations or verification. Ground-truth comparison cards are available only for the exact development images with locally configured references. See `docs/STREAMLIT_APP.md` for input details.
 
-## Python interface
+## Python API
 
 ```python
 from PIL import Image
-from dental_xray import analyze, get_model_info, list_models
+from dental_xray import InferenceService
 
-models = list_models("classification")
-selected = "a2_mobilenetv2"
-metadata = get_model_info(selected)
-result = analyze(Image.open("tooth_crop.png"), selected, input_kind="lesion_crop")
+service = InferenceService()
+models = service.list_models(task="classification")
+result = service.analyze(
+    Image.open("tooth_crop.png"),
+    model_id="a2_mobilenetv2",
+    input_kind="lesion_crop",
+)
 ```
 
-Classification requires an explicit `input_kind` (`lesion_crop` or `tooth_crop`). Detection and segmentation use a full `radiograph`. Results include `inference_ms`; images are base64 PNG strings and masks are binary PNGs. Models load lazily when first selected. `InferenceService` instances can be reused by an application.
+Use `input_kind="radiograph"` with detection or segmentation models. See [API documentation](docs/API.md) for comparison, output formats, and the complete interface.
 
-## Verification
+## Verification and reproducibility
 
-The full verification matrix and limitations are in [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) and `dental_xray/verification.json`. The repository registers 37 configurations. Current real-checkpoint testing was CPU-only; GPU was not available/verified. Functional inference is research software and is not clinically validated.
-
-Run contract tests with:
+Run the default test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Checkpoint-backed tests require artifacts and representative samples; see the verification report for the exact environment variables and commands.
+Checkpoint-backed tests require the external artifacts and development samples. Their setup and exact command are documented in `VERIFICATION_REPORT.md` and `IMPLEMENTATION_STATUS.md`. Verification records and model metadata are in `dental_xray/verification.json` and `dental_xray/models.json`.
+
+See [artifact setup](docs/ARTIFACTS.md), [verification results](VERIFICATION_REPORT.md), [performance measurements](PERFORMANCE_REPORT.md), and [implementation summary](docs/IMPLEMENTATION_SUMMARY.md). GPU execution was not verified. Timings are operational observations, not benchmarks; no clinical performance claim is made.

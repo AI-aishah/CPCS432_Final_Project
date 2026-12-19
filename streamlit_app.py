@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
+import os
 from collections import defaultdict
 
 import pandas as pd
@@ -11,6 +12,17 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
 from dental_xray import InferenceService, compare_models, get_model_info
+
+
+# Community Cloud stores configured values in st.secrets rather than exposing
+# them as process environment variables. Allow the artifact root to be supplied
+# there while preserving the usual environment-variable behavior elsewhere.
+try:
+    _cloud_artifact_root = st.secrets.get("DENTAL_XRAY_ARTIFACT_ROOT")
+except Exception:  # No Streamlit secrets file/configured secrets.
+    _cloud_artifact_root = None
+if _cloud_artifact_root and not os.environ.get("DENTAL_XRAY_ARTIFACT_ROOT"):
+    os.environ["DENTAL_XRAY_ARTIFACT_ROOT"] = str(_cloud_artifact_root)
 
 
 st.set_page_config(page_title="Dental X-ray Research Demo", page_icon=None,
@@ -135,6 +147,30 @@ def _show_probability_chart(values: dict, title: str) -> None:
     st.bar_chart(frame, x="Class", y="Score", horizontal=True, height=max(150, 42 * len(frame)))
 
 
+def _show_classification_quality(result: dict, model: dict, image: Image.Image) -> None:
+    from dental_xray.quality import get_classification_quality
+
+    try:
+        quality = get_classification_quality(image, result, model)
+    except (OSError, ValueError, KeyError) as exc:
+        st.warning(f"Ground-truth reference could not be read: {exc}")
+        return
+    if quality is None:
+        st.caption("Classification quality requires a matching ground-truth label for this crop.")
+        return
+    st.caption(f"Quality against ground truth · {quality['split']} split")
+    st.markdown("**Ground-truth labels:** " + (", ".join(quality["ground_truth_labels"]) or "None"))
+    st.metric("Ground-truth match", "Correct" if quality["exact_match"] else "Incorrect")
+    if quality["multilabel"]:
+        st.caption("Correct requires the complete predicted label set to match the annotation.")
+        st.markdown(f"**Label F1 on this crop:** {quality['f1']:.1%}")
+        if quality["missed_labels"]:
+            st.write("Missed labels: " + ", ".join(quality["missed_labels"]))
+        if quality["extra_labels"]:
+            st.write("Extra labels: " + ", ".join(quality["extra_labels"]))
+    st.caption("This measures the current development crop. Dataset accuracy requires results across multiple labelled crops.")
+
+
 def _show_classification(result: dict, model: dict, image: Image.Image) -> None:
     left, right = st.columns([1, 1.2], gap="large")
     with left:
@@ -155,6 +191,7 @@ def _show_classification(result: dict, model: dict, image: Image.Image) -> None:
             if probabilities and label in probabilities:
                 st.metric("Model probability for prediction", f"{100 * float(probabilities[label]):.1f}%")
 
+        _show_classification_quality(result, model, image)
         if result.get("probabilities"):
             _show_probability_chart(result["probabilities"], "Class probability outputs")
         elif result.get("decision_scores"):
@@ -174,6 +211,37 @@ def _show_classification(result: dict, model: dict, image: Image.Image) -> None:
         st.caption(f"Inference time: {float(result['inference_ms']):.1f} ms")
 
 
+def _show_detection_quality(result: dict, image: Image.Image, compact: bool = False) -> None:
+    from dental_xray.quality import get_detection_quality
+
+    try:
+        quality = get_detection_quality(image, result["detections"])
+    except (OSError, ValueError, KeyError) as exc:
+        st.warning(f"Ground-truth reference could not be read: {exc}")
+        return
+    if quality is None:
+        st.caption("Precision, recall, F1 and box IoU require ground-truth annotations for this image.")
+        return
+    st.caption(f"Quality on this image · {quality['source_image']} · {quality['split']} split")
+    scores = [("Precision", quality["precision"]), ("Recall", quality["recall"]),
+              ("F1 score", quality["f1"]), ("Mean matched box IoU", quality["mean_matched_iou"])]
+    if compact:
+        for label, value in scores:
+            st.markdown(f"**{label}:** {value:.1%}" if value is not None else f"**{label}:** N/A")
+    else:
+        for col, (label, value) in zip(st.columns(4), scores):
+            col.metric(label, f"{value:.1%}" if value is not None else "N/A")
+    st.caption(f"Annotated lesions: {quality['ground_truth_count']} · Matched: {quality['matched']} · "
+               f"Missed: {quality['missed']} · False positives: {quality['false_positives']}")
+    with st.expander("How quality is measured"):
+        st.write("Predictions are matched once to an annotated box with the same PAI class "
+                 "and box IoU ≥ 0.50, in descending confidence order. Precision measures the "
+                 "fraction of predictions matched; recall measures the fraction of annotated "
+                 "lesions matched. F1 combines precision and recall. Mean IoU covers matched boxes.")
+        st.caption("These values describe this development example. N/A indicates an undefined "
+                   "value, such as precision with no predictions or IoU with no matches.")
+
+
 def _show_detection(result: dict, model: dict, image: Image.Image) -> None:
     detections = result.get("detections", [])
     st.markdown(f"**{model['name']}** · PAI grades · original-image coordinates")
@@ -184,6 +252,8 @@ def _show_detection(result: dict, model: dict, image: Image.Image) -> None:
         overlay = Image.open(io.BytesIO(base64.b64decode(result["annotated_png"])))
         st.image(overlay, caption="Detections", width="stretch")
     st.metric("Detections", len(detections))
+    st.caption(f"Showing confidence ≥ {result.get('confidence_threshold', 0.25):.2f}")
+    _show_detection_quality(result, image)
     if detections:
         rows = [{"PAI grade": item["class"], "Confidence": float(item["confidence"]),
                  "x1": round(item["box_xyxy"][0], 1), "y1": round(item["box_xyxy"][1], 1),
@@ -195,6 +265,33 @@ def _show_detection(result: dict, model: dict, image: Image.Image) -> None:
     st.caption(f"Coordinates are in original image pixels · inference {float(result['inference_ms']):.1f} ms")
 
 
+def _show_segmentation_metrics(result: dict, image: Image.Image, compact: bool = False) -> None:
+    from dental_xray.quality import get_segmentation_quality
+
+    mask = Image.open(io.BytesIO(base64.b64decode(result["mask_png"])))
+    try:
+        quality = get_segmentation_quality(image, mask)
+    except (OSError, ValueError, KeyError) as exc:
+        st.warning(f"Ground-truth reference could not be read: {exc}")
+        return
+    if quality is None:
+        st.caption("Dice and IoU require a matching ground-truth lesion mask for this image.")
+        return
+    st.caption(f"Quality against ground truth · {quality['source_image']} · {quality['split']} split")
+    if compact:
+        st.markdown(f"**Dice score:** {quality['dice']:.1%}  \n**Lesion IoU:** {quality['iou']:.1%}")
+    else:
+        dice, iou = st.columns(2)
+        dice.metric("Dice score", f"{quality['dice']:.1%}")
+        iou.metric("Lesion IoU", f"{quality['iou']:.1%}")
+    with st.expander("How segmentation quality is measured"):
+        st.write("Dice and IoU measure overlap between the predicted lesion mask and the "
+                 "annotated lesion mask. Higher values mean better overlap on this image. "
+                 "Crown annotations are excluded from the lesion ground truth.")
+        st.caption("Both masks use the original image dimensions. An empty prediction with "
+                   "an annotated lesion scores 0%. Two empty masks score 100% by convention.")
+
+
 def _show_segmentation(result: dict, model: dict, image: Image.Image) -> None:
     mask = Image.open(io.BytesIO(base64.b64decode(result["mask_png"])))
     overlay = Image.open(io.BytesIO(base64.b64decode(result["overlay_png"])))
@@ -204,6 +301,7 @@ def _show_segmentation(result: dict, model: dict, image: Image.Image) -> None:
                                   ("Original radiograph", "Predicted mask", "Mask overlay"), strict=True):
         with col:
             st.image(view, caption=caption, width="stretch")
+    _show_segmentation_metrics(result, image)
     st.caption(f"Inference time: {float(result['inference_ms']):.1f} ms")
 
 
@@ -226,6 +324,7 @@ def _show_comparison_item(result: dict, model: dict, image: Image.Image) -> None
                 st.markdown(f"**Prediction:** {label}")
             if labels is not None:
                 st.markdown("**Predicted labels:** " + (", ".join(labels) if labels else "None"))
+            _show_classification_quality(result, model, image)
             if result.get("probabilities"):
                 _show_probability_chart(result["probabilities"], "Class probabilities")
             elif result.get("decision_scores"):
@@ -245,10 +344,13 @@ def _show_comparison_item(result: dict, model: dict, image: Image.Image) -> None
         elif result["task"] == "detection":
             annotated = Image.open(io.BytesIO(base64.b64decode(result["annotated_png"])))
             st.image(annotated, caption=f"{len(result['detections'])} detections", width="stretch")
+            st.caption(f"Showing confidence ≥ {result.get('confidence_threshold', 0.25):.2f}")
+            _show_detection_quality(result, image, compact=True)
             st.caption(f"Inference: {float(result['inference_ms']):.1f} ms")
         else:
             overlay = Image.open(io.BytesIO(base64.b64decode(result["overlay_png"])))
             st.image(overlay, caption="Mask overlay", width="stretch")
+            _show_segmentation_metrics(result, image, compact=True)
             st.caption(f"Inference: {float(result['inference_ms']):.1f} ms")
 
 

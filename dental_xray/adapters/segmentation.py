@@ -46,8 +46,18 @@ class Segmenter:
                 logits = logits["out"]
             if logits.shape != (1,1,rgb.height,rgb.width):
                 raise ValueError("Unexpected segmentation dimensions")
-            mask = (logits[0,0].sigmoid() >= 0.5).cpu().numpy()
+            probabilities = logits[0, 0].sigmoid().cpu().numpy()
+            mask = probabilities >= 0.5
+        lesion_pixels = int(mask.sum())
+        mean_lesion_probability = (
+            float(probabilities[mask].mean()) if lesion_pixels else None
+        )
         overlay = np.array(rgb)
         overlay[mask] = (overlay[mask].astype(float)*0.5 + [127.5,0,0]).astype(np.uint8)
         return {"mask_png": png(Image.fromarray(mask.astype(np.uint8)*255)),
-                "overlay_png": png(Image.fromarray(overlay)), "size": list(rgb.size)}
+                "overlay_png": png(Image.fromarray(overlay)), "size": list(rgb.size),
+                "lesion_pixels": lesion_pixels,
+                "lesion_area_fraction": lesion_pixels / mask.size,
+                "mean_lesion_probability": mean_lesion_probability,
+                "peak_lesion_probability": float(probabilities.max()),
+                "mask_threshold": 0.5}

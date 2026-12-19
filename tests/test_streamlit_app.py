@@ -71,7 +71,8 @@ class StreamlitApplicationTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("DENTAL_XRAY_RUN_STREAMLIT_CHECKPOINT_TESTS"),
                          "Set DENTAL_XRAY_RUN_STREAMLIT_CHECKPOINT_TESTS=1 with local audited checkpoints")
     def test_detection_result_renders_through_ui(self):
-        sample = Path(os.environ["DENTAL_XRAY_RADIOGRAPH"])
+        sample = Path(os.environ.get("DENTAL_XRAY_DETECTION_RADIOGRAPH")
+                      or os.environ["DENTAL_XRAY_RADIOGRAPH"])
         app = AppTest.from_file(str(self.app_file), default_timeout=90).run()
         app.selectbox[0].set_value("Detection").run()
         app.selectbox[1].set_value("YOLOv8n · ready").run()
@@ -80,6 +81,70 @@ class StreamlitApplicationTests(unittest.TestCase):
         self.assertEqual(len(app.exception), 0)
         self.assertTrue(any(metric.label == "Detections" for metric in app.metric))
         self.assertFalse(app.error)
+
+    @unittest.skipUnless(os.environ.get("DENTAL_XRAY_HANOI_DETECTION_DIR"),
+                         "Set DENTAL_XRAY_HANOI_DETECTION_DIR to verified HANOI demo radiographs")
+    def test_all_detectors_render_hanoi_development_samples(self):
+        import base64
+        import io
+        import json
+
+        import numpy as np
+        from PIL import Image
+
+        directory = Path(os.environ["DENTAL_XRAY_HANOI_DETECTION_DIR"])
+        samples = sorted(directory.glob("HANOI_Detection_*.png"))
+        self.assertTrue(samples)
+        grades = set()
+        for sample in samples:
+            annotation_path = sample.with_suffix(".json")
+            if not annotation_path.is_file():
+                annotation_path = (self.app_file.parent / "samples" / "demo_sample_records"
+                                   / "HANOI" / "Detection" / annotation_path.name)
+            annotation = json.loads(annotation_path.read_text())
+            self.assertIn(annotation["split"], ("train", "validation"))
+            grades.update(item["class"] for item in annotation["annotations"])
+        self.assertEqual(grades, {"PAI 3", "PAI 4", "PAI 5"})
+        app = AppTest.from_file(str(self.app_file), default_timeout=120).run()
+        app.selectbox[0].set_value("Detection").run()
+        for name in ("YOLOv8n", "RetinaNet", "SSDLite320", "FCOS"):
+            app.selectbox[1].set_value(name + " · ready").run()
+            for sample in samples:
+                with self.subTest(model=name, sample=sample.name):
+                    app.file_uploader[0].set_value((sample.name, sample.read_bytes(), "image/png")).run()
+                    app.button[0].click().run()
+                    self.assertFalse(app.exception)
+                    self.assertFalse(app.error)
+                    result = app.session_state["analysis_result"]["result"]
+                    detections = result["detections"]
+                    self.assertEqual(result["confidence_threshold"], 0.25)
+                    self.assertGreaterEqual(result["candidate_count"], len(detections))
+                    with Image.open(sample) as original:
+                        width, height = original.size
+                    self.assertEqual(result["image_size"], [width, height])
+                    with Image.open(io.BytesIO(base64.b64decode(result["annotated_png"]))) as overlay:
+                        self.assertEqual(overlay.size, (width, height))
+                        if detections:
+                            pixels = np.asarray(overlay)
+                            self.assertTrue(np.any(np.all(pixels == [130, 12, 12], axis=-1)))
+                    count = next(m for m in app.metric if m.label == "Detections")
+                    self.assertEqual(count.value, str(len(detections)))
+                    self.assertGreaterEqual(len(app.image), 2)
+                    if not detections:
+                        self.assertTrue(any("No detections" in info.value for info in app.info))
+                        continue
+                    table = app.dataframe[0].value
+                    self.assertEqual(len(table), len(detections))
+                    for (_, row), item in zip(table.iterrows(), detections, strict=True):
+                        x1, y1, x2, y2 = item["box_xyxy"]
+                        self.assertTrue(0 <= x1 < x2 <= width)
+                        self.assertTrue(0 <= y1 < y2 <= height)
+                        self.assertIn(item["class"], grades)
+                        self.assertTrue(0.25 <= item["confidence"] <= 1)
+                        self.assertEqual(row["PAI grade"], item["class"])
+                        self.assertAlmostEqual(row["Confidence"], item["confidence"])
+                        for field, coordinate in zip(("x1", "y1", "x2", "y2"), item["box_xyxy"]):
+                            self.assertAlmostEqual(row[field], round(coordinate, 1))
 
     @unittest.skipUnless(os.environ.get("DENTAL_XRAY_RUN_STREAMLIT_CHECKPOINT_TESTS"),
                          "Set DENTAL_XRAY_RUN_STREAMLIT_CHECKPOINT_TESTS=1 with local audited checkpoints")

@@ -176,18 +176,36 @@ class InferenceService:
         if spec["task"] == "detection":
             if input_kind not in (None, "radiograph"):
                 raise ValueError("Detection requires a full radiograph")
-            detections = model(pil)
+            candidates = model(pil)
+            # The original Part 4 reporting code applies this operating point
+            # after inference. Keep the detector's evaluation settings intact.
+            confidence_threshold = 0.25
+            detections = [item for item in candidates
+                          if item["confidence"] >= confidence_threshold]
             canvas = pil.convert("RGB").copy()
-            from PIL import ImageDraw
+            from PIL import ImageDraw, ImageFont
             draw = ImageDraw.Draw(canvas)
+            # Scale the labels with the radiograph so they remain legible when
+            # an application displays the original-resolution overlay smaller.
+            font = ImageFont.load_default(size=max(12, round(pil.width / 60)))
+            padding = max(2, pil.width // 600)
             for item in detections:
                 box = item["box_xyxy"]
                 draw.rectangle(box, outline=(255, 40, 40), width=max(2, pil.width // 512))
-                draw.text((box[0], max(0, box[1] - 14)),
-                          f"{item['class']} {item['confidence']:.2f}", fill=(255, 40, 40))
+                label = f"{item['class']} {item['confidence']:.2f}"
+                left, top, right, bottom = draw.textbbox((0, 0), label, font=font)
+                label_width = right - left + 2 * padding
+                label_height = bottom - top + 2 * padding
+                x = max(0, min(box[0], pil.width - label_width))
+                y = max(0, box[1] - label_height)
+                draw.rectangle((x, y, x + label_width, y + label_height), fill=(130, 12, 12))
+                draw.text((x + padding - left, y + padding - top), label,
+                          font=font, fill=(255, 255, 255))
             stream = BytesIO()
             canvas.save(stream, format="PNG")
             return {"model_id": model_id, "task": "detection", "detections": detections,
+                    "confidence_threshold": confidence_threshold,
+                    "candidate_count": len(candidates),
                     "annotated_png": base64.b64encode(stream.getvalue()).decode("ascii"),
                     "image_size": list(pil.size), "inference_ms": (time.perf_counter()-start)*1000}
         if spec["task"] == "segmentation":

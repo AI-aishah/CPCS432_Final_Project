@@ -40,7 +40,7 @@ class ModelRegistry:
         result["output_schema"] = {
             "classification": "label(s), optional probabilities/native decision scores, inference_ms",
             "detection": "detections with original-image xyxy boxes, PAI class, confidence",
-            "segmentation": "base64 PNG binary mask and overlay, original dimensions",
+            "segmentation": "base64 PNG binary mask and overlay, original dimensions, lesion area and native pixel probabilities",
         }[entry["task"]]
         return result
 
