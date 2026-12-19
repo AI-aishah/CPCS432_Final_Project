@@ -1,0 +1,13 @@
+{
+  "source_image": "896_jpg.rf.d537f955bb04cc963efb97cc8146d2cf.jpg",
+  "split": "valid",
+  "image_size": [
+    1024,
+    512
+  ],
+  "demo_pixel_sha256": "4d40ea4f8336e2fea3ef79f65cf2a074376af149c8767a207566c551be920b0c",
+  "mask_file": "LESIONS_Segmentation_002_PeriapicalLesion.png",
+  "mask_sha256": "ba001c053cff5cc0ee8ebb7dff6e688a722900b7773bbbc90e13c8a487632b26",
+  "foreground": "category 2 periaphical_lesion only",
+  "ground_truth_pixels": 762
+}

@@ -1,0 +1,21 @@
+{
+  "dataset": "dentex4",
+  "classes": [
+    "Impacted",
+    "Caries",
+    "Periapical Lesion",
+    "Deep Caries"
+  ],
+  "input_kind": "tooth_crop",
+  "labels": [
+    "Periapical Lesion"
+  ],
+  "source_image": "val_img2_q2_t4.png",
+  "split": "val",
+  "image_size": [
+    315,
+    395
+  ],
+  "demo_pixel_sha256": "b431e1515bf478c536756005e3ec0b1fa825bc58784073ca96c3566deeadae7f",
+  "annotation_source": "Original validation_manifest.json disease_ids"
+}

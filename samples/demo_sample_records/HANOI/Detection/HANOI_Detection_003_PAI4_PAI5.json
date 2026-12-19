@@ -1,0 +1,35 @@
+{
+  "source_image": "00141.jpg",
+  "split": "train",
+  "image_size": [
+    2473,
+    1252
+  ],
+  "source_image_sha256": "30da6477b9060277d62a3ed17866f7a3e74b45c0fffb27cc061f6c5200a93dce",
+  "annotation_source": "hanoi_crop_splits.csv (original bbox columns; XML not independently retrieved)",
+  "annotations": [
+    {
+      "class": "PAI 4",
+      "box_xyxy": [
+        1705,
+        783,
+        1782,
+        846
+      ],
+      "object_index": 1,
+      "crop_id": "00141__ann-00019__obj-001__pai_4__m40__bbox-1705-783-1782-846"
+    },
+    {
+      "class": "PAI 5",
+      "box_xyxy": [
+        1679,
+        358,
+        1798,
+        475
+      ],
+      "object_index": 2,
+      "crop_id": "00141__ann-00020__obj-002__pai_5__m40__bbox-1679-358-1798-475"
+    }
+  ],
+  "demo_pixel_sha256": "462a44fbcec68f81e61269fb6826c2be30a5ec92d96516b20cf97a6fd555072d"
+}

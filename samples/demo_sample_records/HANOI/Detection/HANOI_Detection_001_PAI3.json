@@ -1,0 +1,24 @@
+{
+  "source_image": "00021.jpg",
+  "split": "validation",
+  "image_size": [
+    2473,
+    1252
+  ],
+  "source_image_sha256": "4aa92e8c32e7396c78291dad0589a7c22d282997b8e7a3fee22b3a06e79aaa8e",
+  "annotation_source": "hanoi_crop_splits.csv (original bbox columns; XML not independently retrieved)",
+  "annotations": [
+    {
+      "class": "PAI 3",
+      "box_xyxy": [
+        1694,
+        848,
+        1735,
+        890
+      ],
+      "object_index": 1,
+      "crop_id": "00021__ann-00002__obj-001__pai_3__m40__bbox-1694-848-1735-890"
+    }
+  ],
+  "demo_pixel_sha256": "f4fa40376dc4c514b38e47ccdf0f24592f3f060435558af33f7adff73cf2b202"
+}

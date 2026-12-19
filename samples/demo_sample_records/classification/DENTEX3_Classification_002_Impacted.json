@@ -1,0 +1,20 @@
+{
+  "dataset": "dentex3",
+  "classes": [
+    "Caries",
+    "Impacted",
+    "Periapical_Lesion"
+  ],
+  "input_kind": "tooth_crop",
+  "labels": [
+    "Impacted"
+  ],
+  "source_image": "2_3_7.png",
+  "split": "val",
+  "image_size": [
+    243,
+    252
+  ],
+  "demo_pixel_sha256": "8607c76367aca2f68be410c0ba9515e87f5585f7aca7f40f3160764bc5958d67",
+  "annotation_source": "Verified development manifest complete binary label vector"
+}

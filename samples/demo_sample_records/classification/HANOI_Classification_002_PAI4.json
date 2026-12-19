@@ -1,0 +1,20 @@
+{
+  "dataset": "hanoi",
+  "classes": [
+    "PAI 3",
+    "PAI 4",
+    "PAI 5"
+  ],
+  "input_kind": "lesion_crop",
+  "labels": [
+    "PAI 4"
+  ],
+  "source_image": "00341__ann-00051__obj-001__pai_4__m40__bbox-660-770-727-834",
+  "split": "validation",
+  "image_size": [
+    121,
+    116
+  ],
+  "demo_pixel_sha256": "7a051fd5d8458fcf29146328a7ebbd69092d875c0f31c8c92396cb1e778c05a6",
+  "annotation_source": "Verified HANOI development crop manifest PAI annotation"
+}
